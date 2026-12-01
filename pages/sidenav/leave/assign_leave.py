@@ -1,5 +1,5 @@
 from typing import Final
-from utils.type_checker import Locator
+from utils.type_checker import Locator, BoolType
 from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
 
@@ -26,7 +26,7 @@ class AssignLeave:
     def __init__(self, selenium_driver: SeleniumDriver) -> None:
         self.selenium_driver = selenium_driver
 
-    def wait_for_assign_leave_to_load(self, is_landing=True) -> None:
+    def wait_for_assign_leave_to_load(self, is_landing:BoolType=True) -> None:
         if is_landing:
             self.selenium_driver.element_click(self.ASSIGN_LEAVE_HEADER)
         self.selenium_driver.wait_until_element_present(self.EMPLOYEE_NAME)

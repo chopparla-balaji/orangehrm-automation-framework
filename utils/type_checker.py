@@ -1,7 +1,17 @@
-from typing import TypeAlias
+from typing import TypeAlias, Any
 
-Locator:TypeAlias = tuple[str, str]
+IntType:TypeAlias = int
 
-ADD_USER:list[str] = ["role", "name", "status", "username", "password", "confirm_password"]
+StringType:TypeAlias = str
 
-EDIT_USER:list[str] = ["role", "name", "status", "username"]
+BoolType:TypeAlias = bool
+
+Locator:TypeAlias = tuple[StringType, StringType]
+
+StringDict: TypeAlias = dict[StringType, StringType]
+
+StringAnyDict: TypeAlias = dict[StringType, Any]
+
+ADD_USER:list[StringType] = ["role", "name", "status", "username", "password", "confirm_password"]
+
+EDIT_USER:list[StringType] = ["role", "name", "status", "username"]

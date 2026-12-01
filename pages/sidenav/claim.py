@@ -1,5 +1,5 @@
 from typing import Final
-from utils.type_checker import Locator
+from utils.type_checker import Locator, BoolType
 from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
 
@@ -48,7 +48,7 @@ class ManageClaims:
         self.selenium_driver.wait_until_element_clickable(MyClaims.RESET)
         self.selenium_driver.wait_until_element_clickable(MyClaims.SEARCH_CLAIMS)
 
-    def wait_for_assign_claims_to_load(self, is_assign_claim=True) -> None:
+    def wait_for_assign_claims_to_load(self, is_assign_claim:BoolType=True) -> None:
         if is_assign_claim:
             self.selenium_driver.element_click(AssignClaim.ASSIGN_CLAIM_HEADER)
         self.selenium_driver.wait_until_element_visible(AssignClaim.EVENT)
@@ -57,7 +57,7 @@ class ManageClaims:
         self.selenium_driver.wait_until_element_clickable(AssignClaim.CANCEL)
         self.selenium_driver.wait_until_element_clickable(AssignClaim.CREATE_CLAIM)
 
-    def wait_for_my_claims_to_load(self, is_my_claim=True) -> None:
+    def wait_for_my_claims_to_load(self, is_my_claim:BoolType=True) -> None:
         if is_my_claim:
             self.selenium_driver.element_click(MyClaims.MY_CLAIMS)
         self.selenium_driver.wait_until_element_present(MyClaims.REFERENCE_ID)

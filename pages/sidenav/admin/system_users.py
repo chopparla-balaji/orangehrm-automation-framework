@@ -1,5 +1,5 @@
 from typing import Final
-from utils.type_checker import Locator
+from utils.type_checker import Locator, BoolType, StringDict
 from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
 from utils.constants import USER_NAME, ROLE, NAME, STATUS, EMPTY_SEARCH_RESULT
@@ -30,7 +30,7 @@ class SystemUsers:
     def __init__(self, selenium_driver: SeleniumDriver) -> None:
         self.selenium_driver = selenium_driver
 
-    def wait_for_system_user_to_load(self, is_landing=False) -> None:
+    def wait_for_system_user_to_load(self, is_landing:BoolType=False) -> None:
         if not is_landing:
             self.selenium_driver.element_click(self.USER_MANAGE_HEADER)
             self.selenium_driver.wait_until_element_clickable(self.USER)
@@ -43,7 +43,7 @@ class SystemUsers:
         self.selenium_driver.wait_until_element_clickable(self.SEARCH)
         self.selenium_driver.validate_page_title()
 
-    def search_user(self, user_information: dict[str, str]) -> None:
+    def search_user(self, user_information: StringDict) -> None:
         if USER_NAME in user_information:
             self.selenium_driver.send_keys(self.USERNAME, user_information[USER_NAME])
         if ROLE in user_information:

@@ -3,9 +3,9 @@
 Enterprise-grade test automation framework built with Selenium 4, Page Object Model (POM) architecture, and CI/CD integration — designed to automate real-world HR workflows.
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)
-![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=flat-square&logo=selenium&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-4-43B02A?style=flat-square&logo=selenium&logoColor=white)
 ![Pytest](https://img.shields.io/badge/Pytest-latest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI%2FCD-2088FF?style=flat-square&logo=github-actions&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-CI%2FCD-D24939?style=flat-square&logo=jenkins&logoColor=white)
 ![Allure](https://img.shields.io/badge/Allure-Reports-orange?style=flat-square&logo=qase&logoColor=white)
 
 ---
@@ -30,7 +30,7 @@ Enterprise-grade test automation framework built with Selenium 4, Page Object Mo
 - **Pytest Framework** - Fixture-based test execution and management.
 - **Type Checking** - Improved code reliability and validation.
 - **Allure Reporting** - Detailed test execution reports.
-- **CI/CD Integration** - Automated execution with GitHub Actions.
+- **CI/CD Integration** - Jenkins-based CI/CD pipeline for automated test execution and reporting.
 
 ---
 
@@ -89,15 +89,15 @@ Uses an abstract base class to define a common interface for browser operations.
 class BaseDriver(ABC):
 
     @abstractmethod
-    def find_element(self, locator: tuple[str, str]) -> WebElement:
+    def find_element(self, locator:Locator) -> WebElement:
         ...
 
     @abstractmethod
-    def send_keys(self, locator: tuple[str, str], value: str | int) -> None:
+    def send_keys(self, locator:Locator, value:StringType | IntType) -> None:
         ...
         
     @abstractmethod
-    def wait_until_element_clickable(self, locator:tuple[str,str], timeout=EXPLICIT_WAIT) -> None:
+    def wait_until_element_clickable(self, locator:Locator, timeout:IntType=EXPLICIT_WAIT) -> None:
         ...
 
 ```
@@ -111,16 +111,16 @@ class SeleniumDriver(BaseDriver):
     def __init__(self, driver) -> None:
         self.driver = driver
 
-    def find_element(self, locator:tuple[str,str]) -> WebElement:
+    def find_element(self, locator:Locator) -> WebElement:
         self.implicit_wait()
         return self.driver.find_element(*locator)
         
-    def send_keys(self, locator:tuple[str,str], value:str | int) -> None:
+    def send_keys(self, locator:Locator, value:StringType | IntType) -> None:
         web_element = self.find_element(locator)
         web_element.clear()
         web_element.send_keys(value)
         
-    def wait_until_element_clickable(self, locator:tuple[str,str], timeout=EXPLICIT_WAIT) -> None:
+    def wait_until_element_clickable(self, locator:Locator, timeout:IntType=EXPLICIT_WAIT) -> None:
         self.web_driver_wait(ec.element_to_be_clickable(locator), timeout)
 ```
 ### **3. Centralized Type Definitions & Locator Management**
@@ -129,7 +129,13 @@ Defines reusable type aliases centrally and imports them across Page Object clas
 Shared Type Definition — utils/type_checker.py
 
 ```
-   Locator: TypeAlias = tuple[str, str]
+   IntType:TypeAlias = int
+
+   StringType:TypeAlias = str
+
+   BoolType:TypeAlias = bool
+   
+   Locator:TypeAlias = tuple[StringType, StringType]
 ```
 Page Object Usage — pages
 ```
@@ -143,18 +149,16 @@ Page Object Usage — pages
 Uses reusable page classes and type-annotated methods to manage page interactions.
 
 ```
-def __init__(self, selenium_driver: SeleniumDriver) -> None:
-    self.selenium_driver = selenium_driver
+    def __init__(self, selenium_driver: SeleniumDriver) -> None:
+        self.selenium_driver = selenium_driver
 
-def wait_for_reset_password_to_load(
-    self, is_landing_page: bool = True
-) -> None:
-    login_page = LoginPage(self.selenium_driver)
-
-    if is_landing_page:
-        login_page.selenium_driver.element_click(
-            login_page.FORGOT_YOUR_PASSWORD
-        )
+    def wait_for_reset_password_to_load(self, is_landing_page: BoolType=True) -> None:
+        login_page = LoginPage(self.selenium_driver)
+        if is_landing_page:
+            login_page.selenium_driver.element_click(login_page.FORGOT_YOUR_PASSWORD)
+        self.selenium_driver.wait_until_element_present(self.USERNAME)
+        self.selenium_driver.wait_until_element_clickable(self.CANCEL)
+        self.selenium_driver.wait_until_element_clickable(self.RESET_PASSWORD)
 ```
 ---
 
@@ -216,10 +220,10 @@ allure serve allure-results
 
 ## CI/CD
 
-Maintained separately for clear separation of concerns.
+The CI/CD pipeline is maintained separately to ensure a clear separation of concerns between the automation framework and pipeline configuration.
 
 **Deployment Repository:** [orangehrm-automation-deployment](https://github.com/chopparla-balaji/orangehrm-automation-deployment)
 
-Automates dependency installation and test execution through GitHub Actions.
+The Jenkins pipeline automates dependency installation and Selenium test execution.
 
 ---

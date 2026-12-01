@@ -1,35 +1,36 @@
 from abc import ABC, abstractmethod
+from utils.type_checker import Locator, StringType, IntType
 from utils.constants import IMPLICIT_WAIT, EXPLICIT_WAIT, VISIBLE_TEXT
 from selenium.webdriver.remote.webelement import WebElement
 
 class BaseDriver(ABC):
 
     @abstractmethod
-    def find_element(self, locator:tuple[str,str]) -> WebElement:
+    def find_element(self, locator:Locator) -> WebElement:
         ...
 
     @abstractmethod
-    def open_url(self, url:str) -> None:
+    def open_url(self, url:StringType) -> None:
         ...
 
     @abstractmethod
-    def find_elements(self, locator:tuple[str,str]) -> list[WebElement]:
+    def find_elements(self, locator:Locator) -> list[WebElement]:
         ...
 
     @abstractmethod
-    def send_keys(self, locator:tuple[str,str], value:str | int) -> None:
+    def send_keys(self, locator:Locator, value:StringType | IntType) -> None:
         ...
 
     @abstractmethod
-    def element_click(self, locator:tuple[str,str]) -> None:
+    def element_click(self, locator:Locator) -> None:
         ...
 
     @abstractmethod
-    def get_text(self, locator:tuple[str,str]) -> str:
+    def get_text(self, locator:Locator) -> StringType:
         ...
 
     @abstractmethod
-    def execute_script(self, script:str, web_element:WebElement=None) -> None:
+    def execute_script(self, script:StringType, web_element:WebElement=None) -> None:
         ...
 
     @abstractmethod
@@ -37,49 +38,49 @@ class BaseDriver(ABC):
         ...
 
     @abstractmethod
-    def window_scroll(self, scroll_val:int) -> None:
+    def window_scroll(self, scroll_val:IntType) -> None:
         ...
 
     @abstractmethod
-    def scroll_into_view(self, locator:tuple[str,str]) -> None:
+    def scroll_into_view(self, locator:Locator) -> None:
         ...
 
     @abstractmethod
-    def implicit_wait(self, timeout=IMPLICIT_WAIT) -> None:
+    def implicit_wait(self, timeout:IntType=IMPLICIT_WAIT) -> None:
         ...
 
     @abstractmethod
-    def upload_file(self, locator:tuple[str,str], file:str) -> None:
+    def upload_file(self, locator:Locator, file:StringType) -> None:
         ...
 
     @abstractmethod
-    def select_dropdown_option(self, locator:tuple[str,str], value:str | int, select_type=VISIBLE_TEXT) -> None:
+    def select_dropdown_option(self, locator:Locator, value:StringType | IntType, select_type:StringType=VISIBLE_TEXT) -> None:
         ...
 
     @abstractmethod
-    def field_results(self, locator:tuple[str,str], value:str | int) -> None:
+    def field_results(self, locator:Locator, value:StringType | IntType) -> None:
         ...
 
     @abstractmethod
-    def select_option_element(self, locator:tuple[str,str], value:str | int, timeout=EXPLICIT_WAIT) -> None:
+    def select_option_element(self, locator:Locator, value:StringType | IntType, timeout:IntType=EXPLICIT_WAIT) -> None:
         ...
 
     @abstractmethod
-    def wait_until_element_clickable(self, locator:tuple[str,str], timeout=EXPLICIT_WAIT) -> None:
+    def wait_until_element_clickable(self, locator:Locator, timeout:IntType=EXPLICIT_WAIT) -> None:
         ...
 
     @abstractmethod
-    def wait_until_element_present(self, locator:tuple[str,str], timeout=EXPLICIT_WAIT) -> None:
+    def wait_until_element_present(self, locator:Locator, timeout:IntType=EXPLICIT_WAIT) -> None:
         ...
 
     @abstractmethod
-    def wait_until_element_visible(self, locator:tuple[str,str], timeout=EXPLICIT_WAIT) -> None:
+    def wait_until_element_visible(self, locator: Locator, timeout:IntType=EXPLICIT_WAIT) -> None:
         ...
 
     @abstractmethod
-    def wait_until_element_in_visible(self, locator:tuple[str,str], timeout=EXPLICIT_WAIT) -> None:
+    def wait_until_element_in_visible(self, locator:Locator, timeout:IntType=EXPLICIT_WAIT) -> None:
         ...
 
     @abstractmethod
-    def wait_until_frame_available_and_switch(self, locator:tuple[str,str], timeout=EXPLICIT_WAIT) -> None:
+    def wait_until_frame_available_and_switch(self, locator:Locator, timeout:IntType=EXPLICIT_WAIT) -> None:
         ...

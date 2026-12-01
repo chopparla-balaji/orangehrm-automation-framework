@@ -3,8 +3,8 @@ from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
 from pages.sidenav.admin.system_users import SystemUsers
 from utils.ui_helpers import UiHelpers
-from utils.type_checker import Locator, ADD_USER, EDIT_USER
-from utils.constants import USER_NAME, PASSWORD, CONFIRM_PASSWORD, NAME, ROLE, STATUS
+from utils.type_checker import Locator, ADD_USER, EDIT_USER, BoolType, StringDict
+from utils.constants import USER_NAME, PASSWORD, CONFIRM_PASSWORD, NAME, ROLE, STATUS, MISSING_REQUIRED_FIELDS
 
 
 class UserManagement:
@@ -33,7 +33,7 @@ class UserManagement:
     def __init__(self, selenium_driver: SeleniumDriver) -> None:
         self.selenium_driver = selenium_driver
 
-    def wait_for_add_users_to_load(self, is_add: bool = True) -> None:
+    def wait_for_add_users_to_load(self, is_add: BoolType = True) -> None:
         if is_add:
             self.selenium_driver.element_click(SystemUsers.ADD_USER)
         self.selenium_driver.wait_until_element_present(self.USERNAME)
@@ -47,10 +47,10 @@ class UserManagement:
         self.selenium_driver.wait_until_element_clickable(self.SAVE)
         self.selenium_driver.validate_page_title()
 
-    def add_user(self, user_details: dict[str, str]) -> None:
+    def add_user(self, user_details: StringDict) -> None:
         self.user_management(user_details)
 
-    def update_user(self, user_details: dict[str, str], is_change_password: bool = False) -> None:
+    def update_user(self, user_details: StringDict, is_change_password: BoolType = False) -> None:
         user_manage = SystemUsers(self.selenium_driver)
         user_manage.selenium_driver.window_scroll(1400)
         if USER_NAME in user_details:
@@ -59,10 +59,10 @@ class UserManagement:
             self.wait_for_add_users_to_load(False)
             self.user_management(user_details, False, is_change_password)
         else:
-            raise KeyError("Missing required fields of username")
+            raise KeyError(UiHelpers.format_string_value(MISSING_REQUIRED_FIELDS, {'fields': 'username'}))
 
-    def user_management(self, manage_user_details: dict[str, str], is_add: bool = True,
-                        is_change_password: bool = False) -> None:
+    def user_management(self, manage_user_details: StringDict, is_add: BoolType = True,
+                        is_change_password: BoolType = False) -> None:
         user_manage = SystemUsers(self.selenium_driver)
         if all(key in manage_user_details for key in (ADD_USER if is_add or
                                                                   (not is_add and is_change_password) else EDIT_USER)):
@@ -93,4 +93,4 @@ class UserManagement:
                 user_manage.UPDATE_ACTION,{"username": manage_user_details[USER_NAME]}))
         else:
             missing_fields = [key for key in ADD_USER if key not in manage_user_details]
-            raise KeyError(f"Missing required fields: {missing_fields}")
+            raise KeyError(UiHelpers.format_string_value(MISSING_REQUIRED_FIELDS, {'fields': missing_fields}))

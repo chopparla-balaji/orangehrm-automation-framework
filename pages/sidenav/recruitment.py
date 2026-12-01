@@ -1,7 +1,7 @@
 from typing import Final
 from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
-from utils.type_checker import Locator
+from utils.type_checker import Locator, BoolType
 
 class Candidates:
 
@@ -53,7 +53,7 @@ class ManageRecruitment:
         self.selenium_driver.wait_until_element_clickable(Candidates.SEARCH_CANDIDATE)
         self.selenium_driver.wait_until_element_clickable(Candidates.ADD_CANDIDATE)
 
-    def wait_for_add_page_candidates_to_load(self, is_add: bool= True) -> None:
+    def wait_for_add_page_candidates_to_load(self, is_add: BoolType = True) -> None:
         if is_add:
             self.selenium_driver.window_scroll(360)
             self.selenium_driver.element_click(Candidates.ADD_CANDIDATE)

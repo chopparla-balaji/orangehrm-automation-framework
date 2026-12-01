@@ -1,46 +1,56 @@
+from utils.type_checker import StringType, IntType
+from typing import Final
 
 # Arguments [Browser factory]
-WINDOW_SIZE = "--window-size=1920,1080"
-DISABLE_NOTIFICATIONS = "--disable-notifications"
-HEADLESS = "--headless"
-HEADLESS_NEW = "--headless=new"
-NO_SANDBOX = "--sandbox"
-DISABLE_DEV_SHM_USAGE = "--disable-dev-shm-usage"
+
+WINDOW_SIZE:Final[StringType] = "--window-size=1920,1080"
+DISABLE_NOTIFICATIONS:Final[StringType] = "--disable-notifications"
+HEADLESS:Final[StringType] = "--headless"
+HEADLESS_NEW:Final[StringType] = "--headless=new"
+NO_SANDBOX:Final[StringType] = "--sandbox"
+DISABLE_DEV_SHM_USAGE:Final[StringType] = "--disable-dev-shm-usage"
 
 # Command Line Arguments [conftest]
-BROWSER_TYPE_CL = "--browser_type"
 
-BROWSER ="browser"
+BROWSER_TYPE_CL:StringType = "--browser_type"
 
-STORE = "store"
+BROWSER:StringType ="browser"
+STORE:StringType = "store"
 
 # Strings [Browser factory]
-CHROME = "chrome"
-FIREFOX = "firefox"
-EDGE = "edge"
+
+CHROME:StringType = "chrome"
+FIREFOX:StringType = "firefox"
+EDGE:StringType = "edge"
 
 # Select [Base]
-VISIBLE_TEXT = "visible_text"
-VALUE = "value"
-INDEX = "index"
+
+VISIBLE_TEXT:StringType = "visible_text"
+VALUE:StringType = "value"
+INDEX:StringType = "index"
 
 # Timeouts [Base]
-IMPLICIT_WAIT = 10
-EXPLICIT_WAIT = 20
+
+IMPLICIT_WAIT:IntType = 10
+EXPLICIT_WAIT:IntType = 20
 
 # Credentials
-ADMIN_USERNAME = "Admin"
-ADMIN_PASSWORD = "admin123"
+
+ADMIN_USERNAME:StringType = "Admin"
+ADMIN_PASSWORD:StringType = "admin123"
 
 # App Url
-ORANGE_HRM_URL = "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"
+
+ORANGE_HRM_URL:StringType = "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"
 
 # pages
-USER_NAME = "username"
-PASSWORD = "password"
-ROLE = "role"
-STATUS = "status"
-NAME = "name"
-CONFIRM_PASSWORD = "confirm_password"
 
-EMPTY_SEARCH_RESULT = "No search results"
+USER_NAME:StringType = "username"
+PASSWORD:StringType = "password"
+ROLE:StringType = "role"
+STATUS:StringType = "status"
+NAME:StringType = "name"
+CONFIRM_PASSWORD:StringType = "confirm_password"
+
+EMPTY_SEARCH_RESULT:StringType = "No search results"
+MISSING_REQUIRED_FIELDS:StringType = "Missing required fields: {fields}"

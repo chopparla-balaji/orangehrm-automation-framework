@@ -1,5 +1,5 @@
 from typing import Final
-from utils.type_checker import Locator
+from utils.type_checker import Locator, BoolType
 from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
 
@@ -47,7 +47,7 @@ class ManageTime:
         self.selenium_driver.wait_until_element_present(EmployeeAttendanceRec.EMPLOYEE_NAME)
         self.selenium_driver.wait_until_element_clickable(EmployeeAttendanceRec.VIEW_ATTEND_REC)
 
-    def wait_for_employee_attendance_rec_to_load(self, is_landing=True) -> None:
+    def wait_for_employee_attendance_rec_to_load(self, is_landing:BoolType=True) -> None:
         if is_landing:
             self.selenium_driver.element_click(EmployeeAttendanceRec.ATTENDANCE)
             self.selenium_driver.wait_until_element_visible(EmployeeAttendanceRec.EMP_RECORDS)
@@ -56,7 +56,7 @@ class ManageTime:
         self.selenium_driver.wait_until_element_present(EmployeeAttendanceRec.DATE)
         self.selenium_driver.wait_until_element_clickable(EmployeeAttendanceRec.VIEW_ATTEND_REC)
 
-    def wait_for_employee_reports_to_load(self, is_landing=True) -> None:
+    def wait_for_employee_reports_to_load(self, is_landing:BoolType=True) -> None:
         if is_landing:
             self.selenium_driver.element_click(EmployeeReports.REPORTS)
             self.selenium_driver.wait_until_element_visible(EmployeeReports.EMP_REPORTS)
@@ -68,7 +68,7 @@ class ManageTime:
         self.selenium_driver.wait_until_element_present(EmployeeReports.PROJECT_DATE_RANGE_TO)
         self.selenium_driver.wait_until_element_clickable(EmployeeReports.VIEW_EMP_REP)
 
-    def wait_for_customers_to_load(self, is_landing=True, is_add_customer=False) -> None:
+    def wait_for_customers_to_load(self, is_landing:BoolType=True, is_add_customer:BoolType=False) -> None:
         if is_landing:
             self.selenium_driver.element_click(Customers.PROJECT_INFO)
             self.selenium_driver.wait_until_element_visible(Customers.CUSTOMERS)

@@ -1,5 +1,5 @@
 from typing import Final
-from utils.type_checker import Locator
+from utils.type_checker import Locator, BoolType
 from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
 
@@ -23,7 +23,7 @@ class ContactDetails:
     def __init__(self, selenium_driver: SeleniumDriver) -> None:
         self.selenium_driver = selenium_driver
 
-    def wait_contact_details_to_load(self, is_contact_details_loaded: bool=True) -> None:
+    def wait_contact_details_to_load(self, is_contact_details_loaded: BoolType=True) -> None:
         if is_contact_details_loaded:
             self.selenium_driver.element_click(self.CONTACT_DETAILS)
         self.selenium_driver.wait_until_element_present(self.STREET_1)

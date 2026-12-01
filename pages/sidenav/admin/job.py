@@ -1,5 +1,5 @@
 from typing import Final
-from utils.type_checker import Locator
+from utils.type_checker import Locator, BoolType
 from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
 
@@ -34,7 +34,7 @@ class ManageJobs:
     def __init__(self, selenium_driver: SeleniumDriver) -> None:
         self.selenium_driver = selenium_driver
 
-    def wait_for_job_titles_to_load(self, is_landing=True, is_job_add=True) -> None:
+    def wait_for_job_titles_to_load(self, is_landing:BoolType=True, is_job_add:BoolType=True) -> None:
         if is_landing:
             self.selenium_driver.element_click(JobTitles.JOB_HEADER)
             self.selenium_driver.wait_until_element_visible(JobTitles.JOB_TITLES)
@@ -49,7 +49,7 @@ class ManageJobs:
             self.selenium_driver.wait_until_element_clickable(JobTitles.CANCEL)
             self.selenium_driver.wait_until_element_clickable(JobTitles.SAVE)
 
-    def wait_for_job_work_shifts_to_load(self, is_landing:bool=True, is_shift_add:bool=True) -> None:
+    def wait_for_job_work_shifts_to_load(self, is_landing:BoolType=True, is_shift_add:BoolType=True) -> None:
         if is_landing:
             self.selenium_driver.element_click(JobTitles.JOB_HEADER)
             self.selenium_driver.wait_until_element_visible(WorkShifts.WORK_SHIFTS_HEADER)

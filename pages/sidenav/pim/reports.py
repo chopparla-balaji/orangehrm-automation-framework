@@ -1,5 +1,5 @@
 from typing import Final
-from utils.type_checker import Locator
+from utils.type_checker import Locator, BoolType, StringType
 from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
 
@@ -34,7 +34,7 @@ class ManageReports:
     def __init__(self, selenium_driver: SeleniumDriver) -> None:
         self.selenium_driver = selenium_driver
 
-    def wait_for_reports_to_load(self, is_landing=True) -> None:
+    def wait_for_reports_to_load(self, is_landing:BoolType=True) -> None:
         if is_landing:
             self.selenium_driver.element_click(self.REPORT_HEADER)
         self.selenium_driver.wait_until_element_present(Reports.REPORT_NAME)
@@ -42,7 +42,7 @@ class ManageReports:
         self.selenium_driver.wait_until_element_clickable(Reports.SEARCH_REPORTS)
         self.selenium_driver.wait_until_element_clickable(Reports.ADD_REPORTS)
 
-    def wait_for_add_report_to_load(self, is_add=True) -> None:
+    def wait_for_add_report_to_load(self, is_add:BoolType=True) -> None:
         if is_add:
             self.selenium_driver.element_click(Reports.ADD_REPORTS)
         self.selenium_driver.wait_until_element_present(AddReports.REPORT_NAME)
@@ -53,7 +53,7 @@ class ManageReports:
         self.selenium_driver.wait_until_element_clickable(AddReports.CANCEL)
         self.selenium_driver.wait_until_element_clickable(AddReports.SAVE)
 
-    def wait_for_edit_report_to_load(self, report_name:str='') -> None:
+    def wait_for_edit_report_to_load(self, report_name:StringType='') -> None:
         if report_name:
             self.selenium_driver.wait_until_element_present(Reports.REPORT_NAME)
             self.wait_for_add_report_to_load()

@@ -1,2 +1,3 @@
+from utils.type_checker import StringType
 
-PAGE_TITLE = "OrangeHRM"
+PAGE_TITLE:StringType = "OrangeHRM"

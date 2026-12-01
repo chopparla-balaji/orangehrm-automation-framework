@@ -1,5 +1,5 @@
 from typing import Final
-from utils.type_checker import Locator
+from utils.type_checker import Locator, BoolType
 from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
 from pages.login_page import LoginPage
@@ -13,7 +13,7 @@ class ResetPassword:
     def __init__(self, selenium_driver: SeleniumDriver) -> None:
         self.selenium_driver = selenium_driver
 
-    def wait_for_reset_password_to_load(self, is_landing_page: bool=True) -> None:
+    def wait_for_reset_password_to_load(self, is_landing_page: BoolType=True) -> None:
         login_page = LoginPage(self.selenium_driver)
         if is_landing_page:
             login_page.selenium_driver.element_click(login_page.FORGOT_YOUR_PASSWORD)

@@ -1,4 +1,6 @@
 from selenium import webdriver
+from utils.type_checker import StringType
+from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.edge.options import Options as EdgeOptions
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.firefox.options import Options as FirefoxOptions
@@ -18,7 +20,7 @@ BROWSER_DRIVERS = {
     FIREFOX: webdriver.Firefox
 }
 
-def browser_init(browser_name=FIREFOX):
+def browser_init(browser_name:StringType=FIREFOX) -> WebDriver:
     options = BROWSER_OPTIONS.get(browser_name, FirefoxOptions)()
     options.add_argument(WINDOW_SIZE)
     options.add_argument(DISABLE_NOTIFICATIONS)

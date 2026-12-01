@@ -1,5 +1,5 @@
 from typing import Final
-from utils.type_checker import Locator
+from utils.type_checker import Locator, BoolType
 from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
 
@@ -23,7 +23,7 @@ class AddEmployee:
     def __init__(self, selenium_driver: SeleniumDriver) -> None:
         self.selenium_driver = selenium_driver
 
-    def wait_for_add_employee_to_load(self, is_landing=True, is_create_details=True) -> None:
+    def wait_for_add_employee_to_load(self, is_landing:BoolType=True, is_create_details:BoolType=True) -> None:
         if is_landing:
             self.selenium_driver.element_click(self.ADD_EMPLOYEE)
         self.selenium_driver.wait_until_element_present(self.EMPLOYEE_FIRST_NAME)

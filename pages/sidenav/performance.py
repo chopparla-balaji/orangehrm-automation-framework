@@ -1,5 +1,5 @@
 from typing import Final
-from utils.type_checker import Locator
+from utils.type_checker import Locator, BoolType
 from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
 
@@ -32,7 +32,7 @@ class EmployeePerformance:
     def __init__(self, selenium_driver: SeleniumDriver) -> None:
         self.selenium_driver = selenium_driver
 
-    def wait_for_employee_reviewers_to_load(self, is_landing_page: bool=True) -> None:
+    def wait_for_employee_reviewers_to_load(self, is_landing_page: BoolType=True) -> None:
         if is_landing_page:
             self.selenium_driver.element_click(EmployeeReviews.MANAGE_REVIEWS)
             self.selenium_driver.wait_until_element_visible(EmployeeReviews.EMPLOYEE_REVIEWS)
@@ -47,7 +47,7 @@ class EmployeePerformance:
         self.selenium_driver.wait_until_element_clickable(EmployeeReviews.RESET)
         self.selenium_driver.wait_until_element_clickable(EmployeeReviews.SEARCH_EMP_REVIEW)
 
-    def wait_for_employee_trackers_to_load(self, is_landing_page: bool=True) -> None:
+    def wait_for_employee_trackers_to_load(self, is_landing_page: BoolType=True) -> None:
         if is_landing_page:
             self.selenium_driver.element_click(EmployeeTrackers.EMPLOYEE_TRACKER)
         self.selenium_driver.wait_until_element_present(EmployeeTrackers.EMPLOYEE_NAME)
