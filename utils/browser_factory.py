@@ -2,8 +2,8 @@ from selenium import webdriver
 from selenium.webdriver.edge.options import Options as EdgeOptions
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.firefox.options import Options as FirefoxOptions
-from utils.constants import (WINDOW_SIZE, DISABLE_NOTIFICATIONS, DISABLE_DEV_SHM_USAGE, HEALENIUM_URL, HEADLESS_NEW,
-                                        HEADLESS, NO_SANDBOX, CHROME, FIREFOX, EDGE)
+from utils.constants import (WINDOW_SIZE, DISABLE_NOTIFICATIONS, DISABLE_DEV_SHM_USAGE, HEADLESS_NEW, HEADLESS,
+                             NO_SANDBOX, CHROME, FIREFOX, EDGE)
 
 
 BROWSER_OPTIONS = {
@@ -18,7 +18,7 @@ BROWSER_DRIVERS = {
     FIREFOX: webdriver.Firefox
 }
 
-def browser_init(browser_name=FIREFOX, is_heal=False):
+def browser_init(browser_name=FIREFOX):
     options = BROWSER_OPTIONS.get(browser_name, FirefoxOptions)()
     options.add_argument(WINDOW_SIZE)
     options.add_argument(DISABLE_NOTIFICATIONS)
@@ -28,9 +28,4 @@ def browser_init(browser_name=FIREFOX, is_heal=False):
         options.add_argument(DISABLE_DEV_SHM_USAGE)
     else:
         options.add_argument(HEADLESS)
-    if is_heal:
-        return webdriver.Remote(
-            command_executor=HEALENIUM_URL,
-            options=options,
-        )
     return BROWSER_DRIVERS.get(browser_name, webdriver.Firefox)(options=options)

@@ -6,9 +6,9 @@ from base.selenium_driver import SeleniumDriver
 class AddEmployee:
 
     ADD_EMPLOYEE_PIC: Final[Locator] = (By.CSS_SELECTOR, "input[type='file']")
-    EMPLOYEE_FIRST_NAME: Final[Locator] = (By.CSS_SELECTOR, "input[name='firstName'][placeholder='First Name']")
-    EMPLOYEE_MIDDLE_NAME: Final[Locator] = (By.CSS_SELECTOR, "input[name='middleName'][placeholder='Middle Name']")
-    EMPLOYEE_LAST_NAME: Final[Locator] = (By.CSS_SELECTOR, "input[name='lastName'][placeholder='Last Name']")
+    EMPLOYEE_FIRST_NAME: Final[Locator] = (By.CSS_SELECTOR, "input[name='firstName']")
+    EMPLOYEE_MIDDLE_NAME: Final[Locator] = (By.CSS_SELECTOR, "input[name='middleName']")
+    EMPLOYEE_LAST_NAME: Final[Locator] = (By.CSS_SELECTOR, "input[name='lastName']")
     EMPLOYEE_ID: Final[Locator] = (By.XPATH, "(//form/descendant::input)[5]")
     CREATE_LOGIN_DETAILS: Final[Locator] = (By.XPATH, "//input[@type='checkbox']/parent::label")
     CANCEL: Final[Locator] = (By.XPATH, "//form/descendant::button[@type='button']")
