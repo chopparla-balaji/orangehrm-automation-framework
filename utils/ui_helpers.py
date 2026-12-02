@@ -5,7 +5,6 @@ class UiHelpers:
 
     @staticmethod
     def format_locator_text(locator: Locator, kwargs: StringDict) -> Locator:
-        """Format locator with dynamic values."""
         return locator[0], locator[1].format(**kwargs)
 
     @staticmethod
