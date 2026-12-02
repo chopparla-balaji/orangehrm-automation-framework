@@ -72,7 +72,7 @@ class SeleniumDriver(BaseDriver):
     ) -> None:
         web_element = self.find_element(locator)
         if select_type == VISIBLE_TEXT:
-            Select(web_element).select_by_visible_text(StringType(value))
+            Select(web_element).select_by_visible_text(str(value))
         elif select_type == VALUE:
             Select(web_element).select_by_value(str(value))
         elif select_type == INDEX and type(value) is int:
