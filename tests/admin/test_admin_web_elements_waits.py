@@ -1,4 +1,3 @@
-import allure
 import pytest
 from base.selenium_driver import SeleniumDriver
 from pages.sidenav.admin.system_users import SystemUsers
@@ -6,8 +5,7 @@ from pages.sidenav.admin.user_management import UserManagement
 from pages.sidenav_page import SideNav
 
 
-@allure.title("test sample")
-@pytest.mark.system_user_search
+@pytest.mark.admin
 class TestAdminWebElementsWaits:
 
     def test_navigate_dashboard(self, login_in: None) -> None: ...

@@ -1,10 +1,12 @@
+import pytest
 from pages.sidenav_page import SideNav
 from pages.sidenav.my_info.personal_details import PersonalDetails
 from pages.sidenav.my_info.contact_details import ContactDetails
 from base.selenium_driver import SeleniumDriver
 
 
-class TestMyInfoWebElements:
+@pytest.mark.my_info
+class TestMyInfoWebElementsWaits:
 
     def test_login(self, login_in: None) -> None: ...
 

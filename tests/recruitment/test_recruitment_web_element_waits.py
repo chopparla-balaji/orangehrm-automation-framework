@@ -1,8 +1,10 @@
+import pytest
 from pages.sidenav_page import SideNav
 from pages.sidenav.recruitment import ManageRecruitment
 from base.selenium_driver import SeleniumDriver
 
 
+@pytest.mark.recruitment
 class TestRecruitmentWebElementWaits:
 
     def test_login(self, login_in: None) -> None: ...

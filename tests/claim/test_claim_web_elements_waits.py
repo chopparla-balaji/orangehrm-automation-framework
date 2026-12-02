@@ -1,8 +1,10 @@
+import pytest
 from pages.sidenav_page import SideNav
 from pages.sidenav.claim import ManageClaims
 from base.selenium_driver import SeleniumDriver
 
 
+@pytest.mark.claim
 class TestClaimWebElementsWaits:
 
     def test_login(self, login_in: None) -> None: ...

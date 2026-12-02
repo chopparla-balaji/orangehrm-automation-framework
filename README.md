@@ -79,6 +79,7 @@ orangehrm-automation-framework/
 │   └── ui_helpers.py
 ├── requirements.txt
 ├── conftest.py           # CLI options, selenium_driver, login_in, log_out fixtures
+├── pytest.ini            # Pytest configuration
 ├── README.md
 ├── .flake8               # Flake8 config (max-line-length = 88, matches black)
 ├── .gitignore

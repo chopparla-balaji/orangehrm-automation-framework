@@ -1,7 +1,9 @@
+import pytest
 from pages.change_password import ChangePassword
 from base.selenium_driver import SeleniumDriver
 
 
+@pytest.mark.password
 class TestChangePasswordWebElementsWaits:
 
     def test_login(self, login_in: None) -> None: ...
@@ -11,3 +13,5 @@ class TestChangePasswordWebElementsWaits:
     ) -> None:
         change_password = ChangePassword(selenium_driver)
         change_password.wait_for_change_password_to_load()
+
+    def test_logout(self, log_out: None) -> None: ...

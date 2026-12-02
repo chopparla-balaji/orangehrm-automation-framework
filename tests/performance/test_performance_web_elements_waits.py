@@ -1,8 +1,10 @@
+import pytest
 from pages.sidenav_page import SideNav
 from pages.sidenav.performance import EmployeePerformance
 from base.selenium_driver import SeleniumDriver
 
 
+@pytest.mark.performance
 class TestPerformanceWebElementWaits:
 
     def test_login(self, login_in: None) -> None: ...

@@ -1,3 +1,4 @@
+import pytest
 from pages.sidenav_page import SideNav
 from pages.sidenav.pim.add_employee import AddEmployee
 from pages.sidenav.pim.employee_list import EmployeeList
@@ -6,6 +7,7 @@ from pages.sidenav.pim.configuration import ManageConfiguration
 from base.selenium_driver import SeleniumDriver
 
 
+@pytest.mark.pim
 class TestPimWebElementWaits:
 
     def test_login(self, login_in: None) -> None: ...
