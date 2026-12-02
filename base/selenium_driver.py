@@ -31,7 +31,7 @@ class SeleniumDriver(BaseDriver):
     def send_keys(self, locator: Locator, value: StringType | IntType) -> None:
         web_element = self.find_element(locator)
         web_element.clear()
-        web_element.send_keys(StringType(value))
+        web_element.send_keys(str(value))
 
     def element_click(self, locator: Locator) -> None:
         self.find_element(locator).click()
@@ -74,14 +74,14 @@ class SeleniumDriver(BaseDriver):
         if select_type == VISIBLE_TEXT:
             Select(web_element).select_by_visible_text(StringType(value))
         elif select_type == VALUE:
-            Select(web_element).select_by_value(StringType(value))
-        elif select_type == INDEX and type(value) is IntType:
-            Select(web_element).select_by_index(IntType(value))
+            Select(web_element).select_by_value(str(value))
+        elif select_type == INDEX and type(value) is int:
+            Select(web_element).select_by_index(int(value))
 
     def field_results(self, locator: Locator, value: StringType | IntType) -> None:
         web_element = self.find_element(locator)
         web_element.clear()
-        web_element.send_keys(StringType(value))
+        web_element.send_keys(str(value))
         web_element.send_keys(Keys.ENTER)
 
     def select_option_element(

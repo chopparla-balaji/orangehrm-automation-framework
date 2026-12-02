@@ -6,19 +6,8 @@ StringType: TypeAlias = str
 
 BoolType: TypeAlias = bool
 
-Locator: TypeAlias = tuple[StringType, StringType]
+Locator: TypeAlias = tuple[str, str]
 
-StringDict: TypeAlias = dict[StringType, StringType]
+StringDict: TypeAlias = dict[str, str]
 
-StringAnyDict: TypeAlias = dict[StringType, Any]
-
-ADD_USER: list[StringType] = [
-    "role",
-    "name",
-    "status",
-    "username",
-    "password",
-    "confirm_password",
-]
-
-EDIT_USER: list[StringType] = ["role", "name", "status", "username"]
+StringAnyDict: TypeAlias = dict[str, Any]

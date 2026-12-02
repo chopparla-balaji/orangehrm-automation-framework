@@ -53,3 +53,14 @@ ROLE: StringType = "role"
 STATUS: StringType = "status"
 NAME: StringType = "name"
 CONFIRM_PASSWORD: StringType = "confirm_password"
+
+ADD_USER: list[StringType] = [
+    "role",
+    "name",
+    "status",
+    "username",
+    "password",
+    "confirm_password",
+]
+
+EDIT_USER: list[StringType] = ["role", "name", "status", "username"]

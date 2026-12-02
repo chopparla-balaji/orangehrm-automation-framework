@@ -3,7 +3,7 @@ from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
 from pages.sidenav.admin.system_users import SystemUsers
 from utils.ui_helpers import UiHelpers
-from utils.type_checker import Locator, ADD_USER, EDIT_USER, BoolType, StringDict
+from utils.type_checker import Locator, BoolType, StringDict
 from utils.constants import (
     USER_NAME,
     PASSWORD,
@@ -11,6 +11,8 @@ from utils.constants import (
     NAME,
     ROLE,
     STATUS,
+    ADD_USER,
+    EDIT_USER
 )
 from utils.page_validation_errors import PageValidationError
 

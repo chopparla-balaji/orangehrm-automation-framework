@@ -144,7 +144,7 @@ Shared Type Definition — utils/type_checker.py
 
    BoolType: TypeAlias = bool
    
-   Locator: TypeAlias = tuple[StringType, StringType]
+   Locator: TypeAlias = tuple[str, str]
 ```
 Page Object Usage — pages
 ```
