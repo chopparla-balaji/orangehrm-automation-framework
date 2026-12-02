@@ -75,7 +75,7 @@ class SeleniumDriver(BaseDriver):
             Select(web_element).select_by_visible_text(str(value))
         elif select_type == VALUE:
             Select(web_element).select_by_value(str(value))
-        elif select_type == INDEX and type(value) is int:
+        elif select_type == INDEX and isinstance(value, int):
             Select(web_element).select_by_index(int(value))
 
     def field_results(self, locator: Locator, value: StringType | IntType) -> None:

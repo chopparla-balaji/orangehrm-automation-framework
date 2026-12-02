@@ -3,14 +3,13 @@ from typing import Generator
 from pages.login_page import LoginPage
 from pages.dashboard import Dashboard
 from pages.user_menu import UserMenu
-from _pytest.config.argparsing import Parser
 from utils.browser_factory import browser_init
 from base.selenium_driver import SeleniumDriver
 from selenium.webdriver.remote.webdriver import WebDriver
 from utils.constants import BROWSER_TYPE_CL, FIREFOX, CHROME, EDGE, STORE
 
 
-def pytest_addoption(parser: Parser) -> None:
+def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption(
         BROWSER_TYPE_CL, action=STORE, choices=(CHROME, FIREFOX, EDGE), default=FIREFOX
     )
