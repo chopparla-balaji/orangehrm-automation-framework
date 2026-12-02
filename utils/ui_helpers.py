@@ -8,5 +8,5 @@ class UiHelpers:
         return locator[0], locator[1].format(**kwargs)
 
     @staticmethod
-    def format_string_value(string:StringType, kwargs=StringAnyDict) -> StringType:
-        return  string.format(kwargs)
+    def format_string_value(string: StringType, kwargs: StringAnyDict) -> StringType:
+        return  string.format(**kwargs)
