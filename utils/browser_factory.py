@@ -4,23 +4,28 @@ from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.edge.options import Options as EdgeOptions
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.firefox.options import Options as FirefoxOptions
-from utils.constants import (WINDOW_SIZE, DISABLE_NOTIFICATIONS, DISABLE_DEV_SHM_USAGE, HEADLESS_NEW, HEADLESS,
-                             NO_SANDBOX, CHROME, FIREFOX, EDGE)
+from utils.constants import (
+    WINDOW_SIZE,
+    DISABLE_NOTIFICATIONS,
+    DISABLE_DEV_SHM_USAGE,
+    HEADLESS_NEW,
+    HEADLESS,
+    NO_SANDBOX,
+    CHROME,
+    FIREFOX,
+    EDGE,
+)
 
-
-BROWSER_OPTIONS = {
-    CHROME: ChromeOptions,
-    EDGE: EdgeOptions,
-    FIREFOX: FirefoxOptions
-}
+BROWSER_OPTIONS = {CHROME: ChromeOptions, EDGE: EdgeOptions, FIREFOX: FirefoxOptions}
 
 BROWSER_DRIVERS = {
     CHROME: webdriver.Chrome,
     EDGE: webdriver.Edge,
-    FIREFOX: webdriver.Firefox
+    FIREFOX: webdriver.Firefox,
 }
 
-def browser_init(browser_name:StringType=FIREFOX) -> WebDriver:
+
+def browser_init(browser_name: StringType = FIREFOX) -> WebDriver:
     options = BROWSER_OPTIONS.get(browser_name, FirefoxOptions)()
     options.add_argument(WINDOW_SIZE)
     options.add_argument(DISABLE_NOTIFICATIONS)

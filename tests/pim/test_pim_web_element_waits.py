@@ -5,12 +5,14 @@ from pages.sidenav.pim.reports import ManageReports
 from pages.sidenav.pim.configuration import ManageConfiguration
 from base.selenium_driver import SeleniumDriver
 
+
 class TestPimWebElementWaits:
 
-    def test_login(self, login_in:None) -> None:
-        ...
+    def test_login(self, login_in: None) -> None: ...
 
-    def test_waits_for_pim_web_elements_load(self, selenium_driver:SeleniumDriver) -> None:
+    def test_waits_for_pim_web_elements_load(
+        self, selenium_driver: SeleniumDriver
+    ) -> None:
         emp_list = EmployeeList(selenium_driver)
         emp_list.selenium_driver.element_click(SideNav.PIM)
         emp_list.wait_for_employee_list_to_load(False)
@@ -25,5 +27,4 @@ class TestPimWebElementWaits:
         configuration.wait_for_add_custom_fields_to_load()
         emp_list.wait_for_employee_list_to_load()
 
-    def test_logout(self, log_out:None) -> None:
-        ...
+    def test_logout(self, log_out: None) -> None: ...

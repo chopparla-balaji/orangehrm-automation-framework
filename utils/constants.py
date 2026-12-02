@@ -14,7 +14,7 @@ DISABLE_DEV_SHM_USAGE: Final[StringType] = "--disable-dev-shm-usage"
 
 BROWSER_TYPE_CL: StringType = "--browser_type"
 
-BROWSER: StringType ="browser"
+BROWSER: StringType = "browser"
 STORE: StringType = "store"
 
 # Strings [Browser factory]
@@ -41,7 +41,9 @@ ADMIN_PASSWORD: StringType = "admin123"
 
 # App Url
 
-ORANGE_HRM_URL: StringType = "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"
+ORANGE_HRM_URL: StringType = (
+    "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"
+)
 
 # pages
 
@@ -51,6 +53,3 @@ ROLE: StringType = "role"
 STATUS: StringType = "status"
 NAME: StringType = "name"
 CONFIRM_PASSWORD: StringType = "confirm_password"
-
-EMPTY_SEARCH_RESULT: StringType = "No search results"
-MISSING_REQUIRED_FIELDS: StringType = "Missing required fields: {fields}"

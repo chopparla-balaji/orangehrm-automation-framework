@@ -4,16 +4,20 @@ from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
 from pages.login_page import LoginPage
 
+
 class ResetPassword:
 
     USERNAME: Final[Locator] = (By.NAME, "username")
     CANCEL: Final[Locator] = (By.XPATH, "//form/descendant::button[@type='button']")
-    RESET_PASSWORD: Final[Locator] = (By.XPATH, "//form/descendant::button[@type='submit']")
+    RESET_PASSWORD: Final[Locator] = (
+        By.XPATH,
+        "//form/descendant::button[@type='submit']",
+    )
 
     def __init__(self, selenium_driver: SeleniumDriver) -> None:
         self.selenium_driver = selenium_driver
 
-    def wait_for_reset_password_to_load(self, is_landing_page: BoolType=True) -> None:
+    def wait_for_reset_password_to_load(self, is_landing_page: BoolType = True) -> None:
         login_page = LoginPage(self.selenium_driver)
         if is_landing_page:
             login_page.selenium_driver.element_click(login_page.FORGOT_YOUR_PASSWORD)

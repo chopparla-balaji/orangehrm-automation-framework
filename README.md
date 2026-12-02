@@ -48,9 +48,11 @@ Enterprise-grade test automation framework built with Selenium 4, Page Object Mo
 ```
 orangehrm-automation-framework/
 ├── base/                 # Driver abstraction and implementation
+│   ├── __init__.py
 │   ├── base_driver.py    # Abstract class with common methods
 │   └── selenium_driver.py # Concrete implementation
 ├── pages/                # Page Objects (final + type checked)
+│   ├── __init__.py
 │   ├── login_page.py
 │   ├── dashboard.py
 │   ├── change_password.py
@@ -58,15 +60,19 @@ orangehrm-automation-framework/
 │   ├── user_menu.py
 │   ├── sidenav_page.py
 │   └── sidenav/
+│       ├── __init__.py
 │       ├── admin/, claim.py, performance.py, recruitment.py, time_sheet.py
-│       └── leave/, my_info/, pim/
+│       └── leave/, my_info/, pim/  (each with __init__.py)
 ├── tests/                # Test modules organized by HR functionality
+│   ├── __init__.py
 │   ├── test_sample.py
-│   └── admin/, claim/, leave/, my_info/, password/, performance/, pim/, recruitment/, time_sheet/
+│   └── admin/, claim/, leave/, my_info/, password/, performance/, pim/, recruitment/, time_sheet/  (each with __init__.py)
 ├── utils/                # Utilities
+│   ├── __init__.py
 │   ├── browser_factory.py # Browser initialization
 │   ├── constants.py
 │   ├── page_titles.py
+│   ├── page_validation_errors.py
 │   ├── testdata.py
 │   ├── type_checker.py
 │   ├── shared_resources.py
@@ -74,6 +80,7 @@ orangehrm-automation-framework/
 ├── requirements.txt
 ├── conftest.py           # CLI options, selenium_driver, login_in, log_out fixtures
 ├── README.md
+├── .flake8               # Flake8 config (max-line-length = 88, matches black)
 ├── .gitignore
 └── .env.example
 ```
@@ -89,16 +96,16 @@ Uses an abstract base class to define a common interface for browser operations.
 class BaseDriver(ABC):
 
     @abstractmethod
-    def find_element(self, locator:Locator) -> WebElement:
-        ...
+    def find_element(self, locator: Locator) -> WebElement: ...
 
     @abstractmethod
-    def send_keys(self, locator:Locator, value:StringType | IntType) -> None:
-        ...
+    def send_keys(self, locator: Locator,
+                  value: StringType | IntType) -> None: ...
         
     @abstractmethod
-    def wait_until_element_clickable(self, locator:Locator, timeout:IntType=EXPLICIT_WAIT) -> None:
-        ...
+    def wait_until_element_clickable(
+        self, locator: Locator, timeout: IntType = EXPLICIT_WAIT
+    ) -> None: ...
 
 ```
 ### **2. Selenium Driver Implementation**
@@ -108,19 +115,21 @@ Implements the abstract driver methods using Selenium WebDriver
 ```
 class SeleniumDriver(BaseDriver):
 
-    def __init__(self, driver) -> None:
+    def __init__(self, driver: WebDriver) -> None:
         self.driver = driver
 
-    def find_element(self, locator:Locator) -> WebElement:
+    def find_element(self, locator: Locator) -> WebElement:
         self.implicit_wait()
         return self.driver.find_element(*locator)
         
-    def send_keys(self, locator:Locator, value:StringType | IntType) -> None:
+    def send_keys(self, locator: Locator, value: StringType | IntType) -> None:
         web_element = self.find_element(locator)
         web_element.clear()
-        web_element.send_keys(value)
+        web_element.send_keys(str(value))
         
-    def wait_until_element_clickable(self, locator:Locator, timeout:IntType=EXPLICIT_WAIT) -> None:
+    def wait_until_element_clickable(
+        self, locator: Locator, timeout: IntType = EXPLICIT_WAIT
+    ) -> None:
         self.web_driver_wait(ec.element_to_be_clickable(locator), timeout)
 ```
 ### **3. Centralized Type Definitions & Locator Management**
@@ -141,9 +150,15 @@ Page Object Usage — pages
 ```
   EMPLOYEE_ID: Final[Locator] = (By.XPATH, "(//form/descendant::input)[5]")
         
-  EMPLOYMENT_STATUS: Final[Locator] = ( By.XPATH, "(//div[@tabIndex='0'])[1]/ancestor::div[2]")
+  EMPLOYMENT_STATUS: Final[Locator] = (
+        By.XPATH,
+        "(//div[@tabIndex='0'])[1]/ancestor::div[2]",
+    )
 
-  DELETE_ACTION: Locator = (By.XPATH, "//div[normalize-space()='{username}']/following::button[@type='button'][1]")
+  DELETE_ACTION: Locator = (
+        By.XPATH,
+        "//div[normalize-space()='{username}']/following::button[@type='button'][1]",
+    )
 ```
 ### **4. Page Object Implementation**
 Uses reusable page classes and type-annotated methods to manage page interactions.
@@ -152,10 +167,11 @@ Uses reusable page classes and type-annotated methods to manage page interaction
     def __init__(self, selenium_driver: SeleniumDriver) -> None:
         self.selenium_driver = selenium_driver
 
-    def wait_for_reset_password_to_load(self, is_landing_page: BoolType=True) -> None:
+    def wait_for_reset_password_to_load(self, is_landing_page: BoolType = True) -> None:
         login_page = LoginPage(self.selenium_driver)
         if is_landing_page:
-            login_page.selenium_driver.element_click(login_page.FORGOT_YOUR_PASSWORD)
+            login_page.selenium_driver.element_click(
+                login_page.FORGOT_YOUR_PASSWORD)
         self.selenium_driver.wait_until_element_present(self.USERNAME)
         self.selenium_driver.wait_until_element_clickable(self.CANCEL)
         self.selenium_driver.wait_until_element_clickable(self.RESET_PASSWORD)

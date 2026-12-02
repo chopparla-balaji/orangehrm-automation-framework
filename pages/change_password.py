@@ -4,9 +4,10 @@ from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
 from pages.user_menu import UserMenu
 
+
 class ChangePassword:
 
-    CURRENT_PASSWORD : Final[Locator] = (By.XPATH, "(//form/descendant::input)[1]")
+    CURRENT_PASSWORD: Final[Locator] = (By.XPATH, "(//form/descendant::input)[1]")
     PASSWORD: Final[Locator] = (By.XPATH, "(//form/descendant::input)[2]")
     CONFIRM_PASSWORD: Final[Locator] = (By.XPATH, "(//form/descendant::input)[3]")
     CANCEL: Final[Locator] = (By.XPATH, "//form/descendant::button[@type='button']")

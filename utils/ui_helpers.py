@@ -1,5 +1,6 @@
 from utils.type_checker import Locator, StringType, StringAnyDict, StringDict
 
+
 class UiHelpers:
 
     @staticmethod
@@ -9,4 +10,4 @@ class UiHelpers:
 
     @staticmethod
     def format_string_value(string: StringType, kwargs: StringAnyDict) -> StringType:
-        return  string.format(**kwargs)
+        return string.format(**kwargs)

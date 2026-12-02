@@ -2,7 +2,8 @@ from typing import Final
 from utils.type_checker import Locator, BoolType, StringDict
 from selenium.webdriver.common.by import By
 from base.selenium_driver import SeleniumDriver
-from utils.constants import USER_NAME, ROLE, NAME, STATUS, EMPTY_SEARCH_RESULT
+from utils.constants import USER_NAME, ROLE, NAME, STATUS
+from utils.page_validation_errors import PageValidationError
 
 
 class SystemUsers:
@@ -14,23 +15,44 @@ class SystemUsers:
     RESET: Final[Locator] = (By.XPATH, "//form/descendant::button[@type='button']")
     SEARCH: Final[Locator] = (By.XPATH, "//form/descendant::button[@type='submit']")
     ADD_USER: Final[Locator] = (By.XPATH, "//form/following::button[@type='button']")
-    REC_ALL_CHX: Final[Locator] = (By.XPATH, "//div[@role='columnheader']/descendant::span[1]")
-    DELETE_SELECT: Final[Locator] = (By.XPATH, "//div[@role='columnheader']/preceding::button[@type='button'][1]")
-    DELETE_ACTION: Locator = (By.XPATH, "//div[normalize-space()='{username}']/following::button[@type='button'][1]")
-    UPDATE_ACTION: Locator = (By.XPATH, "//div[normalize-space()='{username}']/following::button[@type='button'][2]")
+    REC_ALL_CHX: Final[Locator] = (
+        By.XPATH,
+        "//div[@role='columnheader']/descendant::span[1]",
+    )
+    DELETE_SELECT: Final[Locator] = (
+        By.XPATH,
+        "//div[@role='columnheader']/preceding::button[@type='button'][1]",
+    )
+    DELETE_ACTION: Locator = (
+        By.XPATH,
+        "//div[normalize-space()='{username}']/following::button[@type='button'][1]",
+    )
+    UPDATE_ACTION: Locator = (
+        By.XPATH,
+        "//div[normalize-space()='{username}']/following::button[@type='button'][2]",
+    )
     ROW_GROUP: Final[Locator] = (By.XPATH, "(//div[@role='rowgroup'])[2]")
 
-    USER_MANAGE_HEADER: Final[Locator] = (By.XPATH, "//header/descendant::nav[1]/descendant::ul[1]/descendant::li[1]")
-    USER: Final[Locator] = (By.XPATH, "//header/descendant::nav[1]/descendant::ul[1]/descendant::li[1]/"
-                                      "descendant::ul[1]/descendant::li[1]")
+    USER_MANAGE_HEADER: Final[Locator] = (
+        By.XPATH,
+        "//header/descendant::nav[1]/descendant::ul[1]/descendant::li[1]",
+    )
+    USER: Final[Locator] = (
+        By.XPATH,
+        "//header/descendant::nav[1]/descendant::ul[1]/descendant::li[1]/"
+        "descendant::ul[1]/descendant::li[1]",
+    )
 
     # Option Value
-    OPT_VAL: Locator = (By.XPATH, "//*[normalize-space()='{option}']/parent::div[@role='option']")
+    OPT_VAL: Locator = (
+        By.XPATH,
+        "//*[normalize-space()='{option}']/parent::div[@role='option']",
+    )
 
     def __init__(self, selenium_driver: SeleniumDriver) -> None:
         self.selenium_driver = selenium_driver
 
-    def wait_for_system_user_to_load(self, is_landing:BoolType=False) -> None:
+    def wait_for_system_user_to_load(self, is_landing: BoolType = False) -> None:
         if not is_landing:
             self.selenium_driver.element_click(self.USER_MANAGE_HEADER)
             self.selenium_driver.wait_until_element_clickable(self.USER)
@@ -48,14 +70,20 @@ class SystemUsers:
             self.selenium_driver.send_keys(self.USERNAME, user_information[USER_NAME])
         if ROLE in user_information:
             self.selenium_driver.element_click(self.USER_ROLE)
-            self.selenium_driver.select_option_element(self.OPT_VAL, user_information[ROLE])
+            self.selenium_driver.select_option_element(
+                self.OPT_VAL, user_information[ROLE]
+            )
         if NAME in user_information:
             self.selenium_driver.send_keys(self.EMPLOYEE_NAME, user_information[NAME])
-            self.selenium_driver.select_option_element(self.OPT_VAL, user_information[NAME], 40)
+            self.selenium_driver.select_option_element(
+                self.OPT_VAL, user_information[NAME], 40
+            )
         if STATUS in user_information:
             self.selenium_driver.element_click(self.STATUS)
-            self.selenium_driver.select_option_element(self.OPT_VAL, user_information[STATUS], 40)
+            self.selenium_driver.select_option_element(
+                self.OPT_VAL, user_information[STATUS], 40
+            )
         self.selenium_driver.element_click(self.SEARCH)
         text = self.selenium_driver.get_text(self.ROW_GROUP)
         if not text:
-            print(EMPTY_SEARCH_RESULT)
+            print(PageValidationError.EMPTY_SEARCH_RESULT)

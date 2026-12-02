@@ -12,6 +12,13 @@ StringDict: TypeAlias = dict[StringType, StringType]
 
 StringAnyDict: TypeAlias = dict[StringType, Any]
 
-ADD_USER: list[StringType] = ["role", "name", "status", "username", "password", "confirm_password"]
+ADD_USER: list[StringType] = [
+    "role",
+    "name",
+    "status",
+    "username",
+    "password",
+    "confirm_password",
+]
 
 EDIT_USER: list[StringType] = ["role", "name", "status", "username"]
