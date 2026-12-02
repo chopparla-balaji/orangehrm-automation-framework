@@ -64,8 +64,6 @@ orangehrm-automation-framework/
 │       ├── admin/, claim.py, performance.py, recruitment.py, time_sheet.py
 │       └── leave/, my_info/, pim/  (each with __init__.py)
 ├── tests/                # Test modules organized by HR functionality
-│   ├── __init__.py
-│   ├── test_sample.py
 │   └── admin/, claim/, leave/, my_info/, password/, performance/, pim/, recruitment/, time_sheet/  (each with __init__.py)
 ├── utils/                # Utilities
 │   ├── __init__.py
