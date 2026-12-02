@@ -129,13 +129,13 @@ Defines reusable type aliases centrally and imports them across Page Object clas
 Shared Type Definition — utils/type_checker.py
 
 ```
-   IntType:TypeAlias = int
+   IntType: TypeAlias = int
 
-   StringType:TypeAlias = str
+   StringType: TypeAlias = str
 
-   BoolType:TypeAlias = bool
+   BoolType: TypeAlias = bool
    
-   Locator:TypeAlias = tuple[StringType, StringType]
+   Locator: TypeAlias = tuple[StringType, StringType]
 ```
 Page Object Usage — pages
 ```
@@ -167,7 +167,7 @@ Uses reusable page classes and type-annotated methods to manage page interaction
 ### **1. Clone Repository & Install Dependencies**
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/chopparla-balaji/orangehrm-automation-framework
 cd orangehrm-automation-framework
 
 # Create virtual environment
