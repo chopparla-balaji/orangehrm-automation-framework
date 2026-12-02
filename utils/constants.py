@@ -54,7 +54,7 @@ STATUS: StringType = "status"
 NAME: StringType = "name"
 CONFIRM_PASSWORD: StringType = "confirm_password"
 
-ADD_USER: list[StringType] = [
+ADD_USER_FIELDS: Final[list[StringType]] = [
     "role",
     "name",
     "status",
@@ -63,4 +63,4 @@ ADD_USER: list[StringType] = [
     "confirm_password",
 ]
 
-EDIT_USER: list[StringType] = ["role", "name", "status", "username"]
+EDIT_USER_FIELDS: Final[list[StringType]] = ["role", "name", "status", "username"]

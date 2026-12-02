@@ -11,8 +11,8 @@ from utils.constants import (
     NAME,
     ROLE,
     STATUS,
-    ADD_USER,
-    EDIT_USER
+    ADD_USER_FIELDS,
+    EDIT_USER_FIELDS
 )
 from utils.page_validation_errors import PageValidationError
 
@@ -111,7 +111,7 @@ class UserManagement:
         if all(
             key in manage_user_details
             for key in (
-                ADD_USER if is_add or (not is_add and is_change_password) else EDIT_USER
+                ADD_USER_FIELDS if is_add or (not is_add and is_change_password) else EDIT_USER_FIELDS
             )
         ):
             self.selenium_driver.element_click(self.USER_ROLE)
@@ -166,7 +166,7 @@ class UserManagement:
                 )
             )
         else:
-            missing_fields = [key for key in ADD_USER if key not in manage_user_details]
+            missing_fields = [key for key in ADD_USER_FIELDS if key not in manage_user_details]
             raise KeyError(
                 UiHelpers.format_string_value(
                     PageValidationError.MISSING_REQUIRED_FIELDS,
